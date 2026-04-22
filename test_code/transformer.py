@@ -352,4 +352,20 @@ def print_takeaways(results: list[BackendSummary]) -> None:
     print(f"- Fastest training step: {fastest_train.backend}")
     print(f"- Best final loss: {best_loss.backend}")
     print(f"- Fastest 1024-token attention: {fastest_attn.backend}")
-    print(f"- Best long-context tolerance: {longest_context.backend} (up to {longest_context.l
+    print(f"- Best long-context tolerance: {longest_context.backend} (up to {longest_context.longest_sequence} tokens)")
+
+
+def main() -> None:
+    print_environment()
+
+    results = [
+        run_torch_mps(),
+        run_mlx(),
+    ]
+
+    print_summary(results)
+    print_takeaways(results)
+
+
+if __name__ == "__main__":
+    main()
